@@ -36,7 +36,7 @@ const bgCss = 'radial-gradient(ellipse at 50% 38%, #1c2f66 0%, #0a1230 55%, #040
 
 const wordmark = (size, align = 'center') => `
   <div style="text-align:${align};color:#fff">
-    <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:${size}px;letter-spacing:.3em;line-height:1;padding-left:.3em;background:linear-gradient(100deg,#8ea3c6,#fff 30%,#c6d4ea 46%,#fff 60%,#8ea3c6);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(170,210,255,.35))">FACET</div>
+    <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:${size}px;letter-spacing:.14em;line-height:1;padding-left:.14em;white-space:nowrap;background:linear-gradient(100deg,#8ea3c6,#fff 30%,#c6d4ea 46%,#fff 60%,#8ea3c6);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(170,210,255,.35))">DIAMOND CLUB</div>
     <div style="font-family:Manrope;font-weight:700;font-size:${size * 0.2}px;letter-spacing:.62em;padding-left:.62em;color:#bfe3ff;margin-top:${size * 0.16}px">SOLITAIRE</div>
   </div>`;
 
@@ -60,17 +60,17 @@ const pages = {
 function splash() {
   return `<div style="width:100%;height:100%;background:${bgCss};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px">
     <div style="width:760px;height:760px">${noBg}</div>
-    ${wordmark(170)}
+    ${wordmark(130)}
     <div style="font-family:'Cormorant Garamond';font-style:italic;font-size:64px;color:rgba(214,226,255,.6);margin-top:20px">by Diamond Hands</div>
   </div>`;
 }
 
 function feature(w, h) {
-  const art = Math.round(h * 0.86);
+  const art = Math.round(h * 0.72);
   return `<div style="width:100%;height:100%;background:${bgCss};display:flex;align-items:center;gap:${w * 0.03}px;padding:0 ${w * 0.06}px;box-sizing:border-box;overflow:hidden">
     <div style="width:${art}px;height:${art}px;flex:none">${noBg}</div>
     <div style="display:flex;flex-direction:column;gap:${h * 0.06}px">
-      ${wordmark(h * 0.17, 'left')}
+      ${wordmark(h * 0.11, 'left')}
       <div style="font-family:Manrope;font-weight:700;font-size:${h * 0.062}px;line-height:1.35;color:rgba(232,240,255,.85)">Diamond-cut Klondike.<br/>Every deal winnable.</div>
     </div>
   </div>`;

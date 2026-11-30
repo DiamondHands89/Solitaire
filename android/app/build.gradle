@@ -17,10 +17,10 @@ def ADMOB_TEST_APP_ID = 'ca-app-pub-3940256099942544~3347511713'
 def admobReleaseAppId = project.findProperty('ADMOB_APP_ID') ?: ADMOB_TEST_APP_ID
 
 android {
-    namespace = "com.diamondhands.facetsolitaire"
+    namespace = "com.diamondhands.diamondclubsolitaire"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.diamondhands.facetsolitaire"
+        applicationId "com.diamondhands.diamondclubsolitaire"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Bump versionCode for every Play Store upload.

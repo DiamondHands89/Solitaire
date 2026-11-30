@@ -1,4 +1,4 @@
-// Facet Solitaire: screens, game flow, economy and monetisation hooks.
+// Diamond Club Solitaire: screens, game flow, economy and monetisation hooks.
 
 import '@fontsource/manrope/latin-500.css';
 import '@fontsource/manrope/latin-700.css';

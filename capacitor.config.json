@@ -1,6 +1,6 @@
 {
-  "appId": "com.diamondhands.facetsolitaire",
-  "appName": "Facet Solitaire",
+  "appId": "com.diamondhands.diamondclubsolitaire",
+  "appName": "Diamond Club Solitaire",
   "webDir": "dist",
   "backgroundColor": "#070a14",
   "ios": {

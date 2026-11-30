@@ -95,20 +95,20 @@ export const ECONOMY = {
 
 export const IAP = {
   // Non-consumable product, created in App Store Connect and Play Console.
-  removeAdsProductId: 'facet_remove_ads',
+  removeAdsProductId: 'diamondclub_remove_ads',
   // Optional carat packs (consumables).
   caratPacks: [
-    { id: 'facet_carats_small', carats: 1000, label: 'Pouch of Carats' },
-    { id: 'facet_carats_large', carats: 6000, label: 'Vault of Carats' },
+    { id: 'diamondclub_carats_small', carats: 1000, label: 'Pouch of Carats' },
+    { id: 'diamondclub_carats_large', carats: 6000, label: 'Vault of Carats' },
   ],
 };
 
 export const APP = {
-  name: 'Facet Solitaire',
-  shortName: 'Facet',
+  name: 'Diamond Club Solitaire',
+  shortName: 'Diamond Club',
   studio: 'Diamond Hands Development',
   version: '1.0.0',
-  privacyPolicyUrl: 'https://example.com/facet-solitaire/privacy',
+  privacyPolicyUrl: 'https://example.com/diamond-club-solitaire/privacy',
   // Link back to the Diamond Hub ("More games" on the home screen). Empty = hidden.
   hubUrl: '',
 };

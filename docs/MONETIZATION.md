@@ -1,6 +1,6 @@
 # Monetisation design
 
-Facet earns from ads on every surface it ships to:
+Diamond Club earns from ads on every surface it ships to:
 
 | Surface | Network | Formats |
 |---|---|---|
@@ -8,7 +8,7 @@ Facet earns from ads on every surface it ships to:
 | Diamond Hub / any web host | **AdSense** | Interstitial + rewarded through the **H5 Games Ads** Ad Placement API (`adBreak`), banner through a display unit |
 | Dev preview (no publisher id) | Simulated, clearly labelled | All of the above |
 
-Casual card games earn most of their revenue from **rewarded video**: players choose to watch it, it pays the highest eCPMs, and it doesn't drive churn. Interstitials come second, and banners bring in a small steady amount. Facet is designed around that order.
+Casual card games earn most of their revenue from **rewarded video**: players choose to watch it, it pays the highest eCPMs, and it doesn't drive churn. Interstitials come second, and banners bring in a small steady amount. Diamond Club is designed around that order.
 
 ## Rewarded moments (opt-in, high value)
 

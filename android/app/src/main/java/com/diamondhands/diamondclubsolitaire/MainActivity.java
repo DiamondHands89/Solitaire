@@ -1,4 +1,4 @@
-package com.diamondhands.facetsolitaire;
+package com.diamondhands.diamondclubsolitaire;
 
 import com.getcapacitor.BridgeActivity;
 

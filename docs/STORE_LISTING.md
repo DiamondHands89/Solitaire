@@ -1,10 +1,10 @@
 # Store listing kit
 
-> Check that the name is free in both stores before you upload. If "Facet Solitaire" is taken, change `APP.name` in `src/config.js`, `appName` in `capacitor.config.json` and `CFBundleDisplayName` / `strings.xml`.
+> Check that the name is free in both stores before you upload. If "Diamond Club Solitaire" is taken, change `APP.name` in `src/config.js`, `appName` in `capacitor.config.json` and `CFBundleDisplayName` / `strings.xml`.
 
 ## Name / subtitle
 
-- **App name:** Facet Solitaire: Diamond Cards
+- **App name:** Diamond Club Solitaire
 - **Subtitle (iOS, 30 chars):** Diamond-cut classic Klondike
 - **Short description (Play, 80 chars):** Klondike with faceted gem cards. Every deal winnable. Daily Diamond challenges.
 
@@ -12,7 +12,7 @@
 
 > Solitaire, cut like a diamond.
 >
-> Facet is classic Klondike solitaire, reimagined as fine jewellery. Every suit is a hand-faceted gemstone (ruby hearts, red-diamond diamonds, black-diamond spades and onyx clubs) and light glides across the cards as you tilt your phone.
+> Diamond Club is classic Klondike solitaire, reimagined as fine jewellery. Every suit is a hand-faceted gemstone (ruby hearts, red-diamond diamonds, black-diamond spades and onyx clubs) and light glides across the cards as you tilt your phone.
 >
 > ✦ EVERY DEAL WINNABLE: our solver proves each deal can be won before you play it
 > ✦ SMART HINTS: hints point to a move that keeps the deal winnable, not just any legal move

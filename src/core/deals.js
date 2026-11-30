@@ -38,7 +38,7 @@ export function nextWinnable(draw, from) {
 
 /** Deal of the day: the same proven-winnable deal for everyone on that date. */
 export function dailyDeal(dateKey) {
-  const h = hashString('facet-daily:' + dateKey);
+  const h = hashString('diamondclub-daily:' + dateKey);
   // Alternate draw modes through the week so dailies have variety.
   const draw = h % 7 < 5 ? 1 : 3;
   return { draw, seed: nextWinnable(draw, 1 + (h % DEAL_RANGE)) };

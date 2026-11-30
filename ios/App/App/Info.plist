@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Facet Solitaire</string>
+        <string>Diamond Club Solitaire</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -70,7 +70,7 @@
 	<string>ca-app-pub-3940256099942544~1458002511</string>
 	<!-- Shown by the App Tracking Transparency prompt (requested in src/services/ads.js). -->
 	<key>NSUserTrackingUsageDescription</key>
-	<string>This lets us show ads that are more relevant to you and keeps Facet Solitaire free.</string>
+	<string>This lets us show ads that are more relevant to you and keeps Diamond Club Solitaire free.</string>
 	<!-- SKAdNetwork ids for ad attribution. Google's own id is below; add the
 	     rest of Google's current list (and any mediation partners'):
 	     https://developers.google.com/admob/ios/privacy/strategies -->

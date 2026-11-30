@@ -8,7 +8,7 @@ import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
 import { ECONOMY } from '../config.js';
 
-const KEY = 'facet.save.v1';
+const KEY = 'diamondclub.save.v1';
 
 const blankStats = () => ({ played: 0, won: 0, streak: 0, bestStreak: 0, bestTime: 0, bestScore: 0, fewestMoves: 0, totalTime: 0 });
 

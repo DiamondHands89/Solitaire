@@ -81,7 +81,7 @@ const SPADE = HEART.map(([x, y]) => [x * 0.92, -y * 0.8 - 0.16]);
 const ring = (cx, cy, r, n = 8, rot = Math.PI / 8) =>
   Array.from({ length: n }, (_, i) => [cx + Math.cos(rot + (i * 2 * Math.PI) / n) * r, cy + Math.sin(rot + (i * 2 * Math.PI) / n) * r]);
 
-/** Facet pieces for each suit: [{ pts, c:[cx,cy], table }] drawn in order. */
+/** Diamond Club pieces for each suit: [{ pts, c:[cx,cy], table }] drawn in order. */
 function suitPieces(suit) {
   switch (suit) {
     case 0: // spade
@@ -148,7 +148,7 @@ function facetPiece(ctx, piece, p, light, lw, salt) {
   polyPath(ctx, inner);
   ctx.fillStyle = g;
   ctx.fill();
-  // Facet edges.
+  // Diamond Club edges.
   ctx.strokeStyle = 'rgba(255,255,255,0.32)';
   ctx.lineWidth = lw * 0.45;
   polyPath(ctx, inner);

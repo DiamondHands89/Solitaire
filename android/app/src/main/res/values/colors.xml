@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="facet_bg">#070A14</color>
-    <color name="facet_accent">#BFE3FF</color>
+    <color name="diamondclub_bg">#070A14</color>
+    <color name="diamondclub_accent">#BFE3FF</color>
 </resources>

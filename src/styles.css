@@ -194,8 +194,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .wordmark {
   margin: 14px 0 0;
   font-family: var(--display); font-weight: 600;
-  font-size: clamp(46px, 15vw, 68px); line-height: 1;
-  letter-spacing: 0.32em; padding-left: 0.32em;
+  font-size: clamp(30px, 9vw, 50px); line-height: 1; white-space: nowrap;
+  letter-spacing: 0.1em; padding-left: 0.1em;
   background: linear-gradient(100deg, #8ea3c6 0%, #ffffff 28%, #c6d4ea 44%, #ffffff 58%, #8ea3c6 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -498,7 +498,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 @media (max-height: 700px) {
   .hero { margin: 0 0 4px; }
   .logo-gem { width: 70px; }
-  .wordmark { font-size: 42px; margin-top: 8px; }
+  .wordmark { font-size: 32px; margin-top: 8px; }
   .mode-tile { padding: 12px 8px 10px; }
   .mode-fan { transform: scale(0.8); margin-bottom: 2px; }
 }

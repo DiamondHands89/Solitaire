@@ -1,4 +1,4 @@
-# Facet Solitaire
+# Diamond Club Solitaire
 
 Diamond-cut Klondike solitaire from **Diamond Hands Development**, for **iOS, Android and the Diamond Hub (web)**. It's built with web tech and shipped natively through [Capacitor](https://capacitorjs.com). It earns from **AdMob** on mobile and **AdSense H5 Games Ads** on the web (banner, interstitial, rewarded), plus a **Remove Ads** in-app purchase.
 
@@ -104,7 +104,7 @@ See **[`docs/HUB.md`](docs/HUB.md)**. In short: `public/hub.json` is the listing
 - icons and splash screens for every density
 - Android release signing read from `android/keystore.properties`
 
-The app id is **`com.diamondhands.facetsolitaire`**. It can't be changed after you publish. To change it before then, edit `capacitor.config.json` (`appId`), `android/app/build.gradle` (`namespace` and `applicationId`) and the `MainActivity.java` package path, and set the iOS bundle id in Xcode.
+The app id is **`com.diamondhands.diamondclubsolitaire`**. It can't be changed after you publish. To change it before then, edit `capacitor.config.json` (`appId`), `android/app/build.gradle` (`namespace` and `applicationId`) and the `MainActivity.java` package path, and set the iOS bundle id in Xcode.
 
 Every time you change web code, sync it into the native projects:
 
@@ -142,7 +142,7 @@ To regenerate icons and splash screens after changing `public/icon.svg`, run `np
 npm i cordova-plugin-purchase && npx cap sync
 ```
 
-Create a **non-consumable** `facet_remove_ads` and consumables `facet_carats_small` / `facet_carats_large` in App Store Connect and Play Console. If you use different ids, change them in `src/config.js`. Without the plugin installed, the buttons say the store is unavailable instead of crashing.
+Create a **non-consumable** `diamondclub_remove_ads` and consumables `diamondclub_carats_small` / `diamondclub_carats_large` in App Store Connect and Play Console. If you use different ids, change them in `src/config.js`. Without the plugin installed, the buttons say the store is unavailable instead of crashing.
 
 ### 4. Submit
 

@@ -1,4 +1,4 @@
-# Putting Facet on the Diamond Hub
+# Putting Diamond Club on the Diamond Hub
 
 The web build is a static site, it works offline once loaded, and it uses only relative paths, so it can live at any URL or sub-path of the Hub.
 
@@ -40,7 +40,7 @@ Ad blockers are handled gracefully: rewarded buttons time out and say no video i
 
 ## 4. Look and feel
 
-The Hub and Facet share the Diamond Hands palette, which `hub.json` exposes as `theme`:
+The Hub and Diamond Club share the Diamond Hands palette, which `hub.json` exposes as `theme`:
 
 | Token | Value | Use |
 |---|---|---|

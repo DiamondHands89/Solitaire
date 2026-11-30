@@ -1,8 +1,8 @@
 {
-  "name": "facet-solitaire",
+  "name": "diamond-club-solitaire",
   "version": "1.0.0",
   "private": true,
-  "description": "Facet Solitaire — diamond-cut Klondike for iOS, Android and the web (Capacitor). By Diamond Hands Development.",
+  "description": "Diamond Club Solitaire — diamond-cut Klondike for iOS, Android and the web (Capacitor). By Diamond Hands Development.",
   "type": "module",
   "scripts": {
     "dev": "vite",
