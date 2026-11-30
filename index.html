@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#070a14" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="Facet Solitaire: diamond-cut Klondike with faceted gem cards, every deal winnable. By Diamond Hands Development." />
+    <meta property="og:title" content="Facet Solitaire" />
+    <meta property="og:description" content="Diamond-cut Klondike. Every deal winnable." />
+    <meta property="og:image" content="og-image.png" />
+    <title>Facet Solitaire</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+    <canvas id="ambient" aria-hidden="true"></canvas>
+
+    <main id="app">
+      <!-- ───────────── Home ───────────── -->
+      <section id="home" class="screen active" aria-label="Home">
+        <header class="topbar">
+          <button class="icon-btn" id="btn-settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          </button>
+          <button class="pill carats" data-carat-pill aria-label="Carats: open shop"><i class="carat-ico"></i><span class="carat-val">0</span><span class="pill-plus">+</span></button>
+        </header>
+
+        <div class="hero">
+          <div class="logo-gem" aria-hidden="true">
+            <svg viewBox="0 0 120 104">
+              <defs>
+                <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fc4ff"/></linearGradient>
+                <linearGradient id="lg-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3ff"/><stop offset="1" stop-color="#5f7fb8"/></linearGradient>
+                <linearGradient id="lg-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff"/><stop offset="1" stop-color="#2d4c8a"/></linearGradient>
+              </defs>
+              <g stroke="rgba(255,255,255,.55)" stroke-width=".8" stroke-linejoin="round">
+                <polygon points="30,4 90,4 116,32 60,100 4,32" fill="url(#lg-c)"/>
+                <polygon points="30,4 46,32 4,32" fill="#eaf4ff"/>
+                <polygon points="30,4 60,4 46,32" fill="url(#lg-a)"/>
+                <polygon points="60,4 90,4 74,32" fill="#b9d4ff"/>
+                <polygon points="60,4 74,32 46,32" fill="#ffffff"/>
+                <polygon points="90,4 116,32 74,32" fill="url(#lg-b)"/>
+                <polygon points="4,32 46,32 60,100" fill="#9ab9ee"/>
+                <polygon points="46,32 74,32 60,100" fill="url(#lg-a)"/>
+                <polygon points="74,32 116,32 60,100" fill="#4f6fae"/>
+              </g>
+            </svg>
+            <span class="logo-shine"></span>
+          </div>
+          <h1 class="wordmark">FACET</h1>
+          <p class="tagline">Solitaire</p>
+          <p class="studio">by Diamond Hands</p>
+        </div>
+
+        <button class="continue-card glass" id="btn-continue" hidden>
+          <span class="cc-label">Continue</span>
+          <span class="cc-sub" id="cc-sub">Deal #1 · Draw 1</span>
+          <span class="cc-bar"><i id="cc-bar"></i></span>
+        </button>
+
+        <div class="mode-row">
+          <button class="mode-tile glass" data-mode="1">
+            <span class="mode-fan" aria-hidden="true"><i></i></span>
+            <span class="mode-name">Draw 1</span>
+            <span class="mode-sub">Classic</span>
+          </button>
+          <button class="mode-tile glass" data-mode="3">
+            <span class="mode-fan three" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mode-name">Draw 3</span>
+            <span class="mode-sub">Expert</span>
+          </button>
+        </div>
+
+        <button class="daily-tile glass" id="btn-daily-deal">
+          <span class="dd-gem" aria-hidden="true"></span>
+          <span class="dd-text">
+            <span class="dd-title">Daily Diamond</span>
+            <span class="dd-sub" id="dd-sub">Today's deal · winnable</span>
+          </span>
+          <span class="dd-state" id="dd-state">Play</span>
+        </button>
+
+        <div class="home-row">
+          <button class="tool" id="btn-vault">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3 7.5 9 12 21l4.5-12L15 3"/></svg>
+            <span>Vault</span>
+          </button>
+          <button class="tool" id="btn-gift">
+            <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            <span>Daily Gift</span><i class="dot" id="gift-dot"></i>
+          </button>
+          <button class="tool" id="btn-stats">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            <span>Stats</span>
+          </button>
+          <button class="tool" id="btn-noads">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>
+            <span>No Ads</span>
+          </button>
+        </div>
+
+        <a class="hub-link" id="hub-link" hidden target="_blank" rel="noopener">More games on the Diamond Hub ›</a>
+      </section>
+
+      <!-- ───────────── Game ───────────── -->
+      <section id="game" class="screen" aria-label="Game">
+        <header class="topbar">
+          <button class="icon-btn" id="btn-back" aria-label="Back to menu">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <div class="deal-title">
+            <div class="dt-main" id="g-title">Deal #1</div>
+            <div class="dt-sub" id="g-sub">Draw 1 · Classic</div>
+          </div>
+          <button class="pill carats" data-carat-pill aria-label="Carats: open shop"><i class="carat-ico"></i><span class="carat-val">0</span><span class="pill-plus">+</span></button>
+        </header>
+
+        <div class="status-row">
+          <div class="stat"><span>Score</span><b id="s-score">0</b></div>
+          <div class="stat"><span>Time</span><b id="s-time">0:00</b></div>
+          <div class="stat"><span>Moves</span><b id="s-moves">0</b></div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="board" aria-label="Solitaire table"></canvas>
+          <button class="finish-btn" id="btn-finish" hidden>✦ Finish</button>
+          <div class="tip-toast" id="tip" hidden></div>
+          <div class="thinking" id="thinking" hidden><i></i><span>Examining the stones…</span></div>
+        </div>
+
+        <footer class="toolbar">
+          <button class="tool" id="btn-new" aria-label="New deal">
+            <svg viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M9 21h9a2 2 0 0 0 2-2V8"/></svg>
+            <span>New</span>
+          </button>
+          <button class="tool" id="btn-undo" aria-label="Undo">
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            <span>Undo</span>
+          </button>
+          <button class="tool tool-hint" id="btn-hint" aria-label="Hint">
+            <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>
+            <span>Hint</span>
+            <b class="badge" id="hint-count">5</b>
+          </button>
+          <button class="tool" id="btn-loupe" aria-label="Jeweler's loupe: peek at hidden cards">
+            <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6"/><path d="M7.5 9.5 10 7l2.5 2.5L10 13z"/></svg>
+            <span>Loupe</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ───────────── Modals ───────────── -->
+    <div class="modal" id="m-win" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2 id="win-title">Brilliant!</h2>
+        <p class="sub" id="win-sub">Deal #1 solved</p>
+        <div class="win-stats">
+          <div><b id="win-time">0:00</b><span>time</span></div>
+          <div><b id="win-moves">0</b><span>moves</span></div>
+          <div><b id="win-score">0</b><span>score</span></div>
+        </div>
+        <p class="best-line" id="win-best" hidden></p>
+        <div class="reward-row"><i class="carat-ico"></i> +<b id="win-carats">0</b><small id="win-streak"></small></div>
+        <button class="btn btn-reward" id="win-double"><span class="ad-badge">AD</span> Double carats</button>
+        <button class="btn btn-primary" id="win-next">Next deal</button>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="win-replay">↻ Replay</button>
+          <button class="btn btn-ghost" id="win-home">⌂ Home</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="m-stuck" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>No more moves</h2>
+        <p class="sub" id="stuck-sub">Every deal here is winnable. Rewind to the last point where it still is.</p>
+        <button class="btn btn-reward" id="stuck-ad"><span class="ad-badge">AD</span> Rewind free</button>
+        <button class="btn btn-glass" id="stuck-carats">Rewind · <i class="carat-ico"></i> <span id="stuck-cost">80</span></button>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="stuck-new">New deal</button>
+          <button class="btn btn-ghost" data-close>Keep looking</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="m-new" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>New deal</h2>
+        <p class="sub" id="new-sub">Pick your game.</p>
+        <button class="btn btn-primary" id="new-1"><span>Draw 1 · Deal #<span id="new-1-n">1</span></span></button>
+        <button class="btn btn-glass" id="new-3"><span>Draw 3 · Deal #<span id="new-3-n">1</span></span></button>
+        <button class="btn btn-glass" id="new-replay">Replay this deal</button>
+        <button class="btn btn-ghost" data-close>Cancel</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-loupe" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <div class="sheet-icon loupe-icon" aria-hidden="true"></div>
+        <h2>Jeweler's Loupe</h2>
+        <p class="sub">See every face-down card for a few seconds.</p>
+        <button class="btn btn-reward" id="loupe-ad"><span class="ad-badge">AD</span> Peek free</button>
+        <button class="btn btn-glass" id="loupe-carats">Peek · <i class="carat-ico"></i> <span id="loupe-cost">40</span></button>
+        <button class="btn btn-ghost" data-close>Not now</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-shop" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Treasury</h2>
+        <p class="sub" id="shop-sub">Hints point to a move that keeps the deal winnable.</p>
+        <div class="shop-have"><span>💡 <b id="shop-hints">0</b> hints</span><span><i class="carat-ico"></i> <b id="shop-carats">0</b></span></div>
+        <div class="pack-grid" id="shop-packs"></div>
+        <button class="btn btn-reward" id="shop-ad"><span class="ad-badge">AD</span> <span>+<span id="shop-ad-n">2</span> hints free</span></button>
+        <div class="iap-grid" id="shop-iap"></div>
+        <button class="btn btn-ghost" data-close>Done</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-vault" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass sheet-wide">
+        <h2>The Vault</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-vtab="backs" role="tab">Card backs</button>
+          <button class="tab" data-vtab="tables" role="tab">Tables</button>
+        </div>
+        <div class="vault-grid" id="vault-grid"></div>
+        <p class="fine">Earn carats by winning deals, daily gifts and the Daily Diamond.</p>
+        <button class="btn btn-ghost" data-close>Done</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-gift" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Daily Gift</h2>
+        <p class="sub">Come back every day to grow your streak.</p>
+        <div class="gift-grid" id="gift-grid"></div>
+        <button class="btn btn-reward" id="gift-double"><span class="ad-badge">AD</span> Claim ×2</button>
+        <button class="btn btn-primary" id="gift-claim">Claim</button>
+        <button class="btn btn-ghost" data-close>Close</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-dd" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Daily Diamond</h2>
+        <p class="sub" id="dd-month">November</p>
+        <div class="cal" id="dd-cal"></div>
+        <p class="sub small" id="dd-streak">Solve a deal a day to set a stone.</p>
+        <button class="btn btn-primary" id="dd-play">Play today's deal</button>
+        <button class="btn btn-ghost" data-close>Close</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-stats" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Statistics</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-stab="1" role="tab">Draw 1</button>
+          <button class="tab" data-stab="3" role="tab">Draw 3</button>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <button class="btn btn-ghost" data-close>Done</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-settings" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Settings</h2>
+        <div class="settings-list">
+          <label class="toggle"><span>Sound</span><input type="checkbox" id="set-sound" /><i></i></label>
+          <label class="toggle"><span>Haptics</span><input type="checkbox" id="set-haptics" /><i></i></label>
+          <label class="toggle"><span>Sparkle effects</span><input type="checkbox" id="set-effects" /><i></i></label>
+          <label class="toggle"><span>Auto-collect safe cards</span><input type="checkbox" id="set-auto" /><i></i></label>
+          <label class="toggle"><span>Winnable deals only</span><input type="checkbox" id="set-winnable" /><i></i></label>
+          <label class="toggle"><span>Left-handed layout</span><input type="checkbox" id="set-left" /><i></i></label>
+          <label class="toggle"><span>Jewel colours <small>4-colour deck</small></span><input type="checkbox" id="set-four" /><i></i></label>
+        </div>
+        <div class="deal-picker">
+          <input type="number" inputmode="numeric" min="1" id="set-deal" placeholder="Deal #" aria-label="Deal number" />
+          <button class="btn btn-glass" id="set-deal-go">Play deal</button>
+        </div>
+        <button class="btn btn-glass" id="set-noads">Remove Ads</button>
+        <button class="btn btn-glass" id="set-restore">Restore purchases</button>
+        <button class="btn btn-glass" id="set-privacy" hidden>Privacy options</button>
+        <button class="btn btn-ghost danger" id="set-reset">Reset progress</button>
+        <p class="fine" id="set-version"></p>
+        <button class="btn btn-ghost" data-close>Done</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-noads" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Remove Ads</h2>
+        <p class="sub">No more banners or interstitials, forever. Optional reward videos stay available for free hints and peeks.</p>
+        <button class="btn btn-primary" id="noads-buy"><span>Remove Ads · <span id="noads-price">$2.99</span></span></button>
+        <button class="btn btn-ghost" data-close>Maybe later</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-confirm" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2 id="confirm-title">Are you sure?</h2>
+        <p class="sub" id="confirm-sub"></p>
+        <button class="btn btn-primary" id="confirm-yes">Yes</button>
+        <button class="btn btn-ghost" id="confirm-no">Cancel</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

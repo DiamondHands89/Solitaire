@@ -1,0 +1,27 @@
+{
+  "appId": "com.diamondhands.facetsolitaire",
+  "appName": "Facet Solitaire",
+  "webDir": "dist",
+  "backgroundColor": "#070a14",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#070a14"
+  },
+  "android": {
+    "backgroundColor": "#070a14"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": false,
+      "backgroundColor": "#070a14",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": true,
+      "backgroundColor": "#00000000"
+    }
+  }
+}

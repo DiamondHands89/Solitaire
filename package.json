@@ -1,0 +1,38 @@
+{
+  "name": "facet-solitaire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Facet Solitaire — diamond-cut Klondike for iOS, Android and the web (Capacitor). By Diamond Hands Development.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "deals": "node scripts/gen-deals.mjs 20000 100000",
+    "assets": "node scripts/render-assets.mjs && capacitor-assets generate --android --ios --assetPath resources --iconBackgroundColor \"#070a14\" --iconBackgroundColorDark \"#070a14\" --splashBackgroundColor \"#070a14\" --splashBackgroundColorDark \"#070a14\"",
+    "screenshots": "node scripts/store-screenshots.mjs",
+    "cap:add": "npm run build && cap add ios",
+    "sync": "npm run build && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "vite": "^8.4.0"
+  }
+}

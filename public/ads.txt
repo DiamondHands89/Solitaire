@@ -1,0 +1,3 @@
+# AdSense (web / Diamond Hub). Replace with your publisher id. Must be served
+# from the ROOT of the domain that hosts the game, e.g. https://<hub-domain>/ads.txt
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

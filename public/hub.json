@@ -1,0 +1,17 @@
+{
+  "id": "facet-solitaire",
+  "title": "Facet Solitaire",
+  "tagline": "Diamond-cut Klondike. Every deal winnable.",
+  "description": "Klondike solitaire with faceted gemstone cards, a living light sheen, solver-backed hints, a Daily Diamond and a vault of card backs and tables.",
+  "studio": "Diamond Hands Development",
+  "version": "1.0.0",
+  "genres": ["Card", "Solitaire", "Puzzle"],
+  "play": "./",
+  "icon": "icon-512.png",
+  "cover": "og-image.png",
+  "orientation": "portrait",
+  "offline": true,
+  "theme": { "background": "#070a14", "accent": "#bfe3ff", "gold": "#f3d48a" },
+  "monetization": { "web": "AdSense H5 Games Ads", "mobile": "AdMob + Remove Ads IAP" },
+  "stores": { "ios": "", "android": "" }
+}
